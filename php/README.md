@@ -1,10 +1,10 @@
 # php_payway
 
 PHP client for the ABA PayWay **Ecommerce Checkout** API. It is the PHP twin of
-[`dart_payway`](../dart): both are checked against the same known answers in
-[`spec/`](../spec).
+[`dart_payway`](https://pub.dev/packages/dart_payway).
 
 ```bash
+composer config repositories.payway vcs https://github.com/MYLEKHATECH/payway-checkout
 composer require kechankrisna/php_payway
 ```
 
@@ -108,22 +108,5 @@ if (!$payway->verifyCallback($body, $signature)) {
 $callback = $payway->parseCallback($body);
 // confirm with checkTransaction($callback->tranId) before delivering
 ```
-
-## Tests
-
-From the repository root:
-
-```bash
-composer install
-composer test:unit   # offline, includes the spec/ known answers
-composer analyse     # PHPStan, level max
-composer cs          # coding style
-```
-
-Integration tests create real 0.10 USD transactions (then close them). Copy
-`php/.env.example` to `php/.env`, fill in your **sandbox** credentials and run
-`composer test -- --group integration`. Use another file with
-`PAYWAY_ENV_FILE=...`; a file pointing at production is skipped unless
-`PAYWAY_ALLOW_PRODUCTION=true`.
 
 See [CHANGELOG.md](CHANGELOG.md) for the changes from 1.x.
